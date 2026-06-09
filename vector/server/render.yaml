@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: vector-gateway
+    runtime: node
+    repo: https://github.com/AYASKA-in/vector
+    rootDir: server
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 22
